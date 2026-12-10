@@ -6,12 +6,12 @@
 
 1. GitHubの`main`が公開中の本番です。`main`へ直接commit/pushしません。
 2. 作業開始前に`git status --short --branch`を確認し、既存の未コミット変更を保全します。
-3. `git fetch origin`後、最新の`origin/main`から`codex/<task-name>`ブランチを作ります。
+3. 新規作業は、GitHub上の最新の`main`を確認し、そこから`codex/<task-name>`ブランチを作ります。Windowsでは`git fetch origin`、外部ネットワークをOFFにしたCodex Cloudでは後述のGitHub連携を使います。既存PRの続きはPRの開発ブランチを使います。
 4. HTML、CSS、画像、記事を編集します。URLを変えず、既存の構成を維持します。
 5. 公開ページを追加・削除・移動した場合は`python scripts/generate_sitemap.py`を実行します。
 6. `node scripts/validate-site.mjs --require-python`と`node scripts/check-preview.mjs`を実行します。
 7. 手動プレビューをデスクトップ幅とスマートフォン幅で確認します。
-8. 開発ブランチをpushし、Draft Pull Requestを作成します。
+8. 検証した変更を開発ブランチに反映します。既存のDraft Pull Requestがあれば同じブランチを更新し、新規作業の場合はDraft Pull Requestを作成します。
 9. Actionsの`Validate website`が成功し、差分とプレビューを確認してから、オーナーが承認・mergeします。
 
 認証情報、トークン、秘密鍵、`.env`はリポジトリへ保存しません。
@@ -60,7 +60,9 @@ Codexの **Settings → Codex Cloud → Environments** で環境を作成また�
 
 ### Cloudでの作業とプレビュー
 
-Cloudチャットで対象リポジトリと開発ブランチを指定し、検証するコミットを `git rev-parse HEAD` で確認します。リポジトリ直下で検証を実行し、その後で認証付きプレビューを起動します。
+新規Cloudチャットでは、起動時に対象リポジトリと参照を指定します。新規作業の起点には最新の `main`、既存PRの続きにはそのPRの開発ブランチを選びます。リポジトリ直下で `git remote get-url origin`、`git branch --show-current`、`git rev-parse HEAD`、`git status --short --branch` を確認し、GitHub連携で取得した対象ブランチの先端SHAと照合します。Cloudのローカルブランチ名が `work` になっている場合も、実際の検証対象はSHAで確認します。SHAが食い違う場合は既存の差分を保全し、対象を取得できるチャットで作業するか、検証用に取得したファイルと実際のチェックアウトを区別して報告します。
+
+保存済みの起動用スキルは任意です。見つからない場合は [AGENTS.md](../AGENTS.md)、[README.md](../README.md)、このガイドを読み、リポジトリ・ブランチ・SHAと作業ツリーを確認してから、次のコマンドを通常のシェルで実行します。
 
 ```sh
 node scripts/validate-site.mjs --require-python
@@ -68,7 +70,18 @@ node scripts/check-preview.mjs
 HOST=0.0.0.0 PORT=3000 node scripts/preview.mjs
 ```
 
-Codex CloudのHTTP Previewに表示された認証付きURLを開きます。`localhost`はCloud内部だけを指すため、スマートフォンへ`http://localhost:8000/`を送っても開けません。
+Cloud側でポート `3000` のHTTP Previewが設定されていることを確認し、サーバーを起動したまま、HTTP Previewに表示される認証付きURLを開きます。スマートフォンでは環境オーナーのChatGPTアカウントでログインします。`localhost` はCloud内部を指します。
+
+2026年12月の再利用テストでは、スマートフォン実機で認証付きURLを開き、ログイン画面が表示され、ChatGPTアカウントでログイン後にホームページを正常に表示できました。新しいCloudチャットでは、その環境に表示されるURLで確認します。
+
+### 外部ネットワークをOFFにしたCloudでのGitHub連携
+
+この環境ではパブリックインターネットアクセスをOFFにして運用します。シェルからのGit over HTTPSでは、`git ls-remote` が `CONNECT tunnel failed, response 403` で失敗しました。この403はGitHubのリポジトリ権限が評価される前のCloudプロキシによる接続拒否です。同じ環境でも、CodexのGitHub連携ではブランチやPRを参照でき、設定済みの認証で `gh api` による読み取りも確認できました。APIで参照できても、シェルの `git fetch` や `git push` が利用できるとは限りません。
+
+- Cloudでは起動時チェックアウトと既存の `retuneworks` 接続を使います。GitHub上の先端SHAを確認し、検証済みの変更はCodexのGitHub連携で対象の `codex/` ブランチに通常のコミットとして反映します。
+- 反映直前に開発ブランチの先端を再確認します。先端が移動していたら、差分を取り直して検証し、履歴の上書きは行いません。
+- 既存PRは同じ開発ブランチへのコミットで更新します。PRの先端SHA、差分、`Validate website` の結果を確認します。新規作業でPRが存在しない場合は `main` 向けのDraft PRを作成します。マージはオーナー承認後に行います。
+- Windowsでは通常のGit操作とポート `8000` のローカルプレビューを使い、Cloudでは認証付きポート `3000` を使います。作業を切り替える際はGitHub上の開発ブランチとPRを共有元にし、先端SHAをそろえてから編集します。
 
 ### スマートフォンからの操作
 
@@ -110,4 +123,4 @@ Codex CloudのHTTP Previewに表示された認証付きURLを開きます。`lo
 - PR merge前: Draft解除、Actions成功、差分レビュー、プレビュー確認、オーナー承認。
 - PR merge後: GitHub Actions/Pagesの完了を待ち、<https://retuneworks.github.io/>を確認。
 - 不具合時: 問題のcommitを直接書き換えず、revertまたは修正PRを作成して同じ検証を通します。
-- Cloud環境でpushが403になる場合: SettingsのGitHub接続で、このリポジトリが選択されているか確認します。秘密のPersonal Access Tokenで回避しません。
+- CloudからGitHubへの操作が403になる場合は、エラーを確認します。`CONNECT tunnel failed` はプロキシ接続の拒否です。GitHubがリポジトリ権限を拒否した場合は、SettingsのGitHub接続と対象リポジトリの許可を確認します。ネットワーク制限の解除や個人アクセストークンの発行・保存を前提にしません。
