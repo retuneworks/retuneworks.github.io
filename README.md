@@ -14,18 +14,32 @@ RETUNE WORKS公式サイトのGitHub Pages向けMVPです。HTML / CSS / Vanilla
 - /#contact — メール・SNS・電話の問い合わせ窓口
 - /contact/ — 既存URL向けの問い合わせ窓口案内
 
-## Local preview
+## Development and preview
 
-ルートディレクトリで「python -m http.server 8000」を実行し、http://localhost:8000/ を開きます。file:// 直開きではルート相対リンクを正しく確認できません。
+Windowsローカルでは、リポジトリ直下から次を実行します。
 
-公開ページを追加・更新・削除したときは、commit前に `python scripts/generate_sitemap.py` を実行し、`sitemap.xml` の差分を確認してください。`python scripts/generate_sitemap.py --check` で更新漏れを検査できます。
+```sh
+node scripts/preview.mjs
+```
+
+Windowsローカルでは <http://localhost:8000/> を開きます。Codex Cloudでは認証付きHTTP Previewのポート3000を設定し、`HOST=0.0.0.0 PORT=3000 node scripts/preview.mjs` を実行します。どちらの環境でも、プレビューは許可リストに含まれる公開ページと素材だけを配信します。
+
+公開ページを追加・更新・削除したときは、commit前に`python scripts/generate_sitemap.py`を実行し、`sitemap.xml`の差分を確認してください。
+
+```sh
+node scripts/validate-site.mjs --require-python
+node scripts/check-preview.mjs
+```
+
+詳しい初回設定、Windows/Codex Cloudの区別、スマートフォンからの操作、Pull Request運用は [開発・更新・運用ガイド](docs/development-and-operations.md) を参照してください。自動エージェントは [AGENTS.md](AGENTS.md) のルールに従います。
 
 ## Publish with GitHub Pages
 
-1. GitHubの retuneworks/retuneworks.github.io リポジトリへ、このフォルダの中身をpushします。
-2. リポジトリの Settings → Pages を開きます。
-3. Deploy from a branch、ブランチ main、フォルダ /(root) を選び保存します。
-4. 公開後 https://retuneworks.github.io/ を確認します。
+1. 最新の`main`から専用の`codex/`開発ブランチを作ります。
+2. 検証後に開発ブランチをpushし、Draft Pull Requestを作成します。
+3. Pull Requestの差分、プレビュー、`Validate website`の成功を確認します。
+4. オーナー承認後のみPull Requestをmergeします。GitHub Pagesは`main`の`/(root)`から公開します。
+5. 公開後 <https://retuneworks.github.io/> を確認します。
 
 ## Before launch
 
