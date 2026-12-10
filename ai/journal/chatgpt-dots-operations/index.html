@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>dotで在庫・発送・経理の確認をそろえる｜RETUNE WORKS AI JOURNAL</title>
+  <meta name="description" content="機材一点の在庫メモから、梱包チェックと経理の確認事項を作る流れを紹介します。">
+  <link rel="canonical" href="https://retuneworks.github.io/ai/journal/chatgpt-dots-operations/">
+  <meta property="og:title" content="dotで在庫・発送・経理の確認をそろえる｜RETUNE WORKS AI JOURNAL">
+  <meta property="og:description" content="機材一点の在庫メモから、梱包チェックと経理の確認事項を作る流れを紹介します。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://retuneworks.github.io/ai/journal/chatgpt-dots-operations/">
+  <meta property="og:image" content="https://retuneworks.github.io/assets/images/ai-journal/dots-operations.webp">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script src="/assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="/">RETUNE WORKS<small>AI JOURNAL</small></a><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">メニュー</button><nav class="site-nav" id="main-nav" aria-label="メインナビゲーション"><ul class="nav-list"><li><a href="/">RETUNE WORKS</a></li><li><a href="/instruments/">INSTRUMENTS</a></li><li><a href="/ai/" aria-current="page">AI</a></li><li><a href="/about/">ABOUT</a></li><li><a href="/contact/">CONTACT</a></li></ul></nav></div></header>
+  <main id="main">
+    <article>
+      <header class="article-header">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="パンくずリスト"><a href="/ai/">AI</a> / <a href="/ai/journal/">AI JOURNAL</a></nav>
+          <p class="article-meta"><span class="tag">ChatGPT活用</span></p>
+          <h1>dotで在庫・発送・経理の確認をそろえる</h1>
+        </div>
+      </header>
+      <div class="wrap section article-body">
+        <figure class="article-main-image">
+          <img src="/assets/images/ai-journal/dots-operations.webp" alt="白い梱包台に並ぶ発送箱、梱包紙、在庫札" width="1200" height="675" decoding="async" fetchpriority="high">
+          <figcaption>記事の内容をイメージした生成画像</figcaption>
+        </figure>
+        <p>取引が成立したあとには、在庫の確認、梱包、発送、入金の照合が続きます。手順は一つずつ覚えていても、複数件を並行して進めると、どこまで済んでいるか見直す時間が増えます。私たちは、dotに確認表のたたき台を作ってもらい、工程ごとの記録を整えています。</p>
+        <p>ここでは架空の在庫番号「RW-017」と取引番号「T-024」を例に、在庫から経理までの記録をどうつなぐかを見ていきます。</p>
+
+        <h2>1. 在庫では、現物の状態と作業の進み具合を分ける</h2>
+        <p>在庫番号、点検日、保管場所は、現物を見つけて状態を確認するための情報です。一方、「点検待ち」「出荷準備中」「発送済み」は、作業の進み具合を示します。両方を同じ欄に書くと、時系列を追いづらくなります。</p>
+        <blockquote><p>この在庫メモを「現物の情報」「今の作業状況」「次にすること」に分けて。確認済みと未確認を区別し、日付がメモにないときは空欄にして。</p></blockquote>
+        <p>例えばRW-017の保管場所が確認済みで、点検日は未記入なら、次は点検記録を確認します。「点検記録が未記入」と「点検をしていない」は意味が異なるので、根拠がそろうまで保留にしておきます。</p>
+
+        <h2>2. 発送チェック表には、確認する順番も入れる</h2>
+        <p>梱包した後で現物との照合が必要になると、箱を開け直すことになります。チェック表は「梱包前」「梱包後」「発送後」と順番に分け、いつ確認するかが分かる形にします。</p>
+        <blockquote><p>取引番号T-024の発送チェック表を、梱包前・梱包後・発送後に分けて作って。梱包前は在庫番号と内容物、梱包後はサイズと重さ、発送後は追跡番号と発送日を確認できるようにして。</p></blockquote>
+        <p>表を使うときは、梱包前に取引番号と在庫番号を照合し、発送後に追跡番号を同じ取引へ記録します。複数の荷物がある場合は、1箱ずつ照合してから次へ進む手順にすると、差し違いに気づきやすくなります。</p>
+
+        <h2>3. 経理では、明細と実際の入金を突き合わせる</h2>
+        <p>経理用の表では、売上額、販売手数料、送料、入金額、証憑の保存先を分けます。例えば架空の取引で売上が12,000円、手数料が1,200円、精算時に差し引かれる送料が800円なら、照合する入金額は10,000円です。送料を別で支払う場合は、同じ計算を使うと合いません。</p>
+        <p>dotには「送料が精算時に差し引かれる取引と、別払いの取引を区別できる確認欄を作って」と頼めます。入金が想定額と違う場合は、別の取引の合算、返金、調整額など、明細にある情報から差の理由を確認します。</p>
+
+        <h2>4. 処理が止まったときに、何を見れば再開できるか</h2>
+        <p>発送済みでも追跡番号が未記入なら配送の控えを確認します。入金がまだ確認できていない場合は、入金予定日と参照する明細を残しておきます。次に見る記録が書いてあると、翌日や別の担当者でも作業を再開できます。</p>
+        <p>チェック表を作る段階では、架空の取引番号や金額を使えます。実際の取引情報は手元の管理記録で扱い、dotと作ったひな型に沿って、確認した事実を記入します。</p>
+        <p>最初は一件で試し、二度確認していた項目や、確認先が探しづらかった項目を見直します。使い終わった表を見返すと、在庫と発送、発送と経理の間で、どの情報を渡すと作業が続けやすいかが分かります。</p>
+
+        <h2>dotの関連記事</h2>
+        <ul>
+          <li><a href="/ai/journal/chatgpt-dot-features/">dotとは？ 次にやることを先回りして提案するAIアシスタント</a></li>
+          <li><a href="/ai/journal/chatgpt-dots-basics/">dot入門。仕事で何ができる？</a></li>
+          <li><a href="/ai/journal/chatgpt-dots-task-planning/">dotで今日の仕事を整理する</a></li>
+          <li><a href="/ai/journal/chatgpt-dots-sales-sourcing/">dotで広報・海外営業・仕入調査を進める</a></li>
+          <li><a href="/ai/journal/chatgpt-dot-business/">dotをAI事業マネージャーに。私たちの活用事例</a></li>
+        </ul>
+        <p class="article-back"><a href="/ai/journal/">← AI JOURNAL一覧へ戻る</a></p>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-grid"><div><a class="brand" href="/">RETUNE WORKS</a><p>価値を整え、次へつなぐ。</p></div><div><strong>AI</strong><ul class="footer-links"><li><a href="/ai/#learn">学べること</a></li><li><a href="/ai/journal/">Journal</a></li></ul></div><div><strong>INFORMATION</strong><ul class="footer-links"><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="https://x.com/RETUNEWORKS" target="_blank" rel="noopener noreferrer">X</a></li><li><a href="https://www.instagram.com/retuneworks/" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="mailto:retuneworks@gmail.com">Email</a></li></ul></div></div><div class="wrap footer-note">© 2026 RETUNE WORKS. Sayama, Saitama.</div></footer>
+</body>
+</html>
