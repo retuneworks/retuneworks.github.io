@@ -41,7 +41,7 @@ For a manual preview:
 node scripts/preview.mjs
 ```
 
-The default URL is `http://localhost:8000/`. In Codex Cloud, bind to all interfaces (the script does this by default) and use the configured HTTP Preview port. If port 8000 is reserved or occupied by the Cloud runtime, use `PORT=3000 node scripts/preview.mjs` and configure HTTP Preview port 3000 instead.
+The local default is `http://localhost:8000/` on the loopback interface. For an authenticated Codex Cloud HTTP Preview, configure port 3000 and run `HOST=0.0.0.0 PORT=3000 node scripts/preview.mjs`. Keep the preview allowlist limited to published pages and assets.
 
 ## Review expectations
 

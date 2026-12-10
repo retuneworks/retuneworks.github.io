@@ -1,46 +1,115 @@
 #!/usr/bin/env node
 
-import { spawn } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
-import { resolve } from 'node:path';
+import assert from 'node:assert/strict';
+import { once } from 'node:events';
+import { mkdtempSync, mkdirSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { request } from 'node:http';
+import { tmpdir } from 'node:os';
+import { basename, dirname, join } from 'node:path';
+import { createPreviewServer } from './preview.mjs';
 
-const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
-const port = process.env.PREVIEW_TEST_PORT || '4173';
-const base = `http://127.0.0.1:${port}`;
-const child = spawn(process.execPath, ['scripts/preview.mjs'], {
-  cwd: root,
-  env: { ...process.env, HOST: '127.0.0.1', PORT: port },
-  stdio: ['ignore', 'pipe', 'pipe'],
+async function withPreview(directory, check) {
+  const server = createPreviewServer(directory);
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  try {
+    await check(server.address().port);
+  } finally {
+    await new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
+  }
+}
+
+// Pass the request target directly so the client preserves dot segments.
+function get(port, path, method = 'GET') {
+  return new Promise((resolve, reject) => {
+    const req = request({ hostname: '127.0.0.1', port, path, method }, (res) => {
+      res.setEncoding('utf8');
+      let body = '';
+      res.on('data', (chunk) => { body += chunk; });
+      res.on('error', reject);
+      res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body }));
+    });
+    req.on('error', reject);
+    req.setTimeout(3000, () => req.destroy(new Error(`Request timed out: ${path}`)));
+    req.end();
+  });
+}
+
+const routes = [
+  '/', '/about/', '/ai/', '/ai/journal/', '/buy/', '/instruments/', '/contact/',
+  '/assets/css/style.css', '/assets/js/main.js', '/assets/images/ai-hero.png',
+  '/sitemap.xml', '/robots.txt', '/google476f69f4de5fff6d.html',
+];
+const blocked = [
+  '/.git/HEAD', '/.github/workflows/validate.yml', '/.codex/config.toml', '/.env',
+  '/README.md', '/AGENTS.md', '/docs/development-and-operations.md', '/scripts/preview.mjs',
+  '/ai/.env', '/ai/draft.md', '/assets/css/config.json', '/assets/images/.cache/photo.png',
+  '/assets/%2e%2e/index.html', '/ai/../index.html', '/ai/./index.html',
+  '/ai%2findex.html', '/ai%5cindex.html', '/ai/%252e%252e/index.html',
+  '/assets/css/style.css%3A%3A%24DATA', '/ai/index.html%20', '/AI/index.html',
+  '//ai/index.html',
+];
+
+await withPreview(undefined, async (port) => {
+  for (const route of routes) {
+    const result = await get(port, route);
+    assert.equal(result.status, 200, route);
+    assert.ok(result.body.length, route);
+  }
+  const redirect = await get(port, '/about?preview=1');
+  assert.equal(redirect.status, 301);
+  assert.equal(redirect.headers.location, '/about/?preview=1');
+  const missing = await get(port, '/definitely-not-a-page/');
+  assert.equal(missing.status, 404);
+  assert.equal(missing.body, (await get(port, '/404.html')).body);
+
+  for (const path of blocked) {
+    assert.equal((await get(port, path)).status, 404, path);
+    const head = await get(port, path, 'HEAD');
+    assert.equal(head.status, 404, path);
+    assert.equal(head.body, '', path);
+  }
+  assert.equal((await get(port, '/%ZZ')).status, 400);
 });
 
-let output = '';
-child.stdout.on('data', (chunk) => { output += chunk; });
-child.stderr.on('data', (chunk) => { output += chunk; });
-
-const routes = ['/', '/about/', '/ai/', '/ai/journal/', '/buy/', '/instruments/', '/contact/', '/assets/css/style.css', '/assets/js/main.js', '/sitemap.xml', '/robots.txt'];
-
-async function waitForServer() {
-  for (let attempt = 0; attempt < 40; attempt += 1) {
-    try {
-      const response = await fetch(`${base}/`, { signal: AbortSignal.timeout(1000) });
-      if (response.ok) return;
-    } catch { /* retry while the process starts */ }
-    await new Promise((resolveDelay) => setTimeout(resolveDelay, 100));
-  }
-  throw new Error(`Preview did not start on ${base}\n${output}`);
-}
-
+const tempRoot = realpathSync(tmpdir());
+const fixture = mkdtempSync(join(tempRoot, 'retune-preview-test-'));
 try {
-  await waitForServer();
-  for (const route of routes) {
-    const response = await fetch(`${base}${route}`, { redirect: 'manual' });
-    if (response.status !== 200) throw new Error(`${route} returned HTTP ${response.status}`);
-    const body = await response.text();
-    if (!body.trim()) throw new Error(`${route} returned an empty response`);
+  const site = join(fixture, 'site');
+  const outside = join(fixture, 'outside');
+  const secret = 'outside-fixture-content';
+  mkdirSync(join(site, 'assets', 'images'), { recursive: true });
+  mkdirSync(outside);
+  writeFileSync(join(site, 'index.html'), 'Preview fixture');
+  writeFileSync(join(site, '404.html'), 'Fixture 404');
+  writeFileSync(join(site, '.env'), secret);
+  writeFileSync(join(outside, 'index.html'), secret);
+  symlinkSync(outside, join(site, 'about'), process.platform === 'win32' ? 'junction' : 'dir');
+  const linkedImage = join(site, 'assets', 'images', 'linked.png');
+  let fileLinkCreated = false;
+  try {
+    symlinkSync(join(outside, 'index.html'), linkedImage, 'file');
+    fileLinkCreated = true;
+  } catch (error) {
+    if (process.platform !== 'win32' || !['EPERM', 'EACCES'].includes(error.code)) throw error;
+    console.warn('Windows file symlink creation unavailable. The directory junction test still runs.');
   }
-  const missing = await fetch(`${base}/definitely-not-a-page/`);
-  if (missing.status !== 404) throw new Error(`missing page returned HTTP ${missing.status}, expected 404`);
-  console.log(`HTTP preview smoke test passed (${routes.length} routes plus 404).`);
+  await withPreview(site, async (port) => {
+    assert.equal((await get(port, '/')).status, 200);
+    const paths = ['/.env', '/about', '/about/', '/about/index.html'];
+    if (fileLinkCreated) paths.push('/assets/images/linked.png');
+    for (const path of paths) {
+      const result = await get(port, path);
+      assert.equal(result.status, 404, path);
+      assert.ok(!result.body.includes(secret), path);
+    }
+  });
 } finally {
-  child.kill('SIGTERM');
+  const resolved = realpathSync(fixture);
+  assert.equal(resolved, fixture);
+  assert.equal(dirname(resolved), tempRoot);
+  assert.ok(basename(resolved).startsWith('retune-preview-test-'));
+  rmSync(resolved, { recursive: true });
 }
+
+console.log(`HTTP preview passed (${routes.length} public routes, 404, and access restrictions).`);

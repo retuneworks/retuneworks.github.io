@@ -53,23 +53,19 @@ Codexの **Settings → Codex Cloud → Environments** で環境を作成また�
 - GitHub connection: `retuneworks`アカウントの接続を選択し、対象リポジトリへのread/writeを許可
 - Runtime: Git、Node.js 22以降、Python 3.11以降
 - Secrets: 不要。GitHubトークンを環境変数やファイルへ保存しない
-- HTTP Previews: まず`8000`を追加。ただしCloudランタイムで8000が予約済み・使用中の場合は`3000`を追加して使用
-- Setup command（任意）: `node --version && python3 --version && node scripts/validate-site.mjs --require-python`
+- HTTP Previews はオーナー向けの認証付きポート `3000` を設定します。Windowsローカルの既定は `8000` です。
+- Setup command を使う場合は `node --version && python3 --version` で実行環境を確認します。サイト検証は対象ブランチの取得後に実行します。
 
 設定を保存・Publishすると、新しいCloudチャットでも再利用できます。既存チャットへ設定変更を反映する場合は **Apply to this chat**、今後の環境へ反映する場合は **Promote/Publish** を選びます。
 
 ### Cloudでの作業とプレビュー
 
-Cloudチャットで対象リポジトリと作業内容を指定し、必ず開発ブランチを使用するよう依頼します。サーバーは外部プレビューから届くよう`0.0.0.0`へbindします（本スクリプトの既定値）。
+Cloudチャットで対象リポジトリと開発ブランチを指定し、検証するコミットを `git rev-parse HEAD` で確認します。リポジトリ直下で検証を実行し、その後で認証付きプレビューを起動します。
 
 ```sh
-node scripts/preview.mjs
-```
-
-8000がCloud側のシステムサービスで使われている場合:
-
-```sh
-PORT=3000 node scripts/preview.mjs
+node scripts/validate-site.mjs --require-python
+node scripts/check-preview.mjs
+HOST=0.0.0.0 PORT=3000 node scripts/preview.mjs
 ```
 
 Codex CloudのHTTP Previewに表示された認証付きURLを開きます。`localhost`はCloud内部だけを指すため、スマートフォンへ`http://localhost:8000/`を送っても開けません。
@@ -103,7 +99,9 @@ Codex CloudのHTTP Previewに表示された認証付きURLを開きます。`lo
 - 公開ページと`sitemap.xml`の整合性
 - 既存の`generate_sitemap.py --check`
 
-`node scripts/check-preview.mjs`は一時HTTPサーバーを起動し、主要ページ・CSS・JavaScript・sitemap・robotsのHTTP 200と、存在しないページのHTTP 404を確認します。Pull RequestではGitHub Actionsが同じ検証を自動実行します。
+`node scripts/check-preview.mjs` は主要ページと素材のHTTP 200、存在しないページの404、非公開ファイル・不正なパス・配信範囲外を指すリンクの拒否を検証します。Pull RequestではGitHub Actionsが同じ検証を実行します。
+
+許可リストには所定のルートファイル、既存カテゴリ配下の `index.html`、`assets/css/`・`assets/js/`・`assets/images/` 内の対応形式を記載しています。公開カテゴリや素材形式を追加する場合は、`scripts/preview.mjs` とテストを確認してください。
 
 目視確認では、メニュー開閉、主要導線、外部リンク、画像、横スクロール、文字切れをデスクトップ幅とスマートフォン幅で確認します。
 

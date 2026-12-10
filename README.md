@@ -16,13 +16,13 @@ RETUNE WORKS公式サイトのGitHub Pages向けMVPです。HTML / CSS / Vanilla
 
 ## Development and preview
 
-WindowsローカルとCodex Cloudの両方で、ルートディレクトリから次を実行します。
+Windowsローカルでは、リポジトリ直下から次を実行します。
 
 ```sh
 node scripts/preview.mjs
 ```
 
-既定のプレビューは <http://localhost:8000/> です。`file://`直開きではルート相対リンクを正しく確認できません。Codex CloudではHTTP Previewを設定し、8000がランタイムで予約済みの場合は`PORT=3000 node scripts/preview.mjs`を使用します。
+Windowsローカルでは <http://localhost:8000/> を開きます。Codex Cloudでは認証付きHTTP Previewのポート3000を設定し、`HOST=0.0.0.0 PORT=3000 node scripts/preview.mjs` を実行します。どちらの環境でも、プレビューは許可リストに含まれる公開ページと素材だけを配信します。
 
 公開ページを追加・更新・削除したときは、commit前に`python scripts/generate_sitemap.py`を実行し、`sitemap.xml`の差分を確認してください。
 
