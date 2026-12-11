@@ -2,6 +2,7 @@
 /*
 !/.gitignore
 !/.nojekyll
+!/wrangler.jsonc
 !/index.html
 !/404.html
 !/robots.txt
@@ -13,8 +14,13 @@
 !/.github/workflows/validate.yml
 !/docs/
 !/docs/development-and-operations.md
+!/docs/cloudflare-workers-migration.md
+!/cloudflare/
+!/cloudflare/_headers
 !/scripts/
 /scripts/*
+!/scripts/build-cloudflare.mjs
+!/scripts/check-cloudflare-build.mjs
 !/scripts/generate_sitemap.py
 !/scripts/preview.mjs
 !/scripts/validate-site.mjs

@@ -21,7 +21,7 @@ SITEMAP = ROOT / "sitemap.xml"
 ROBOTS = ROOT / "robots.txt"
 NAMESPACE = "http://www.sitemaps.org/schemas/sitemap/0.9"
 EXCLUDED_DIRS = {
-    ".git", ".github", ".openai", "_site", "node_modules", "scripts",
+    ".git", ".github", ".openai", "_site", "node_modules", "public", "scripts",
     "test", "tests", "tmp", "temp", "backup", "backups", "draft", "drafts",
 }
 # These pages are published by the separate BOSS project under the same host.

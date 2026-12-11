@@ -29,9 +29,13 @@ Windowsローカルでは <http://localhost:8000/> を開きます。Codex Cloud
 ```sh
 node scripts/validate-site.mjs --require-python
 node scripts/check-preview.mjs
+node scripts/build-cloudflare.mjs
+node scripts/check-cloudflare-build.mjs
 ```
 
 詳しい初回設定、Windows/Codex Cloudの区別、スマートフォンからの操作、Pull Request運用は [開発・更新・運用ガイド](docs/development-and-operations.md) を参照してください。自動エージェントは [AGENTS.md](AGENTS.md) のルールに従います。
+
+Cloudflare Workers Static Assetsへの移行準備、公開範囲、管理画面の設定値、安全な公開手順は [Cloudflare Workers移行ガイド](docs/cloudflare-workers-migration.md) を参照してください。`public/`はCloudflare用の生成物であり、Gitには保存しません。既存のGitHub Pagesは引き続きリポジトリ直下から公開します。
 
 ## Publish with GitHub Pages
 
