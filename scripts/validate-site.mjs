@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const siteOrigin = 'https://retuneworks.github.io';
-const excluded = new Set(['.git', '.github', '.codex', 'node_modules', 'scripts']);
+const excluded = new Set(['.git', '.github', '.codex', 'node_modules', 'public', 'scripts']);
 const externalSameOriginPrefixes = ['/boss-serial-decoder/'];
 const errors = [];
 const warnings = [];

@@ -33,6 +33,8 @@ From the repository root:
 ```sh
 node scripts/validate-site.mjs --require-python
 node scripts/check-preview.mjs
+node scripts/build-cloudflare.mjs
+node scripts/check-cloudflare-build.mjs
 ```
 
 For a manual preview:
