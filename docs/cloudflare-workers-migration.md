@@ -1,6 +1,6 @@
 # Cloudflare Workers Static Assets 移行ガイド
 
-確認日: 2026-12-12
+確認日: 2026-12-13
 
 このガイドは、既存のGitHub Pagesを停止せず、Cloudflare Workers Static Assetsへの移行を段階的に進めるための運用基準です。準備段階ではCloudflareへのデプロイ、`workers.dev` Production URL、Version URL、Preview URL、Preview Buildsを有効化しません。
 
@@ -25,19 +25,19 @@ Cloudflareへ含めるもの:
 
 ## 2. Wrangler設定
 
-`wrangler.jsonc`は準備段階で次を固定します。
+`wrangler.jsonc`の公開準備ブランチには次の設定を含めます。
 
 - Worker名: `retuneworks`
 - Static Assets directory: `./public`
 - HTML handling: `auto-trailing-slash`
 - Not found handling: `404-page`
 - Worker-first routing: `false`
-- `workers_dev`: `false`
+- `workers_dev`: `true`（公開承認後にPRをマージすると反映。停止時は `false`）
 - `preview_urls`: `false`
 
 `auto-trailing-slash`は既存の`/about/`のようなディレクトリURLと`index.html`構成を維持します。`404-page`は最寄りの`404.html`を404ステータスで返します。Workerスクリプトを置かず、静的アセットを直接配信するため、将来APIを追加するまでは`run_worker_first`を有効にしません。
 
-Cloudflare公式仕様では、`workers.dev`を管理画面だけで無効化してもWrangler設定に`workers_dev: false`がなければ次回デプロイで再有効化される可能性があります。またVersion URLは`preview_urls: false`を明示しないと既存値を維持する場合があります。そのため両方をコード側でも明示しています。
+公開経路は `workers_dev`、Version / Preview URLは `preview_urls` で個別に制御します。公開チェックでは前者を明示的な真偽値に限定し、後者は常に `false` を要求します。管理画面だけで公開経路を無効化すると、次回デプロイで再有効化されるため、停止時は設定ファイルも更新します。
 
 ## 3. Cloudflare管理画面の設定値
 
@@ -69,7 +69,11 @@ Cloudflare出力の`_headers`で、CSP、クリックジャッキング防止、
 
 準備段階ではcanonical、Open Graph URL、sitemap、robots.txtを`https://retuneworks.github.io/`のまま維持します。これにより、非公開のCloudflare URLを検索エンジンへ先行通知しません。
 
-公開承認時は、Cloudflare URLを恒久的な正規URLにするかを先に決定します。`workers.dev`を正式URLにする場合は、別PRで全ページのcanonical・Open Graph URL・sitemapを`https://retuneworks.retuneworks.workers.dev/`へ一括変更し、リンク検証とサイトマップ検証を通します。GitHub Pagesは停止せず、移行期間中は同じ内容の予備公開先として残せますが、canonicalはCloudflare側へ統一して重複評価を避けます。独自ドメイン取得後は、再度canonical・sitemapを独自ドメインへ移す計画が必要です。
+1. 一般公開直後は両ホストで既存のGitHub Pagesを指すcanonical、OG、sitemap、robots.txtを維持します。Cloudflareの配信を確認してから、恒久的な正規URLをオーナーが決定します。
+2. SEO切替の別PRで公式HPの旧URLと新URLをページ単位で対応づけます。新ホストでは自己参照canonical、OG URL・画像URL、新ホストのsitemapとrobots.txt、内部リンク、Search Console所有権確認を揃えます。GitHub Pagesを維持しながらホスト別の成果物を検証し、404・確認用HTMLを新sitemapへ列挙しません。
+3. BOSSデコーダーは別プロジェクトです。`/boss-serial-decoder/` 配下へのリンクと既存GitHub側sitemapの4件は元のURLを維持し、Cloudflare側の新sitemapへ含めません。sitemap生成・検証のオリジンを一括置換せず、公式HPのURLと外部プロジェクトのURLを区別します。
+4. 旧ホストで正規URLを切り替える際は、公式HPの旧URLから対応する新URLへの恒久リダイレクト（301/308）がGitHub Pages維持の条件下で実現可能かを確認します。実現できない場合は旧ページを残して新URLへのcanonicalを検討します。canonicalは検索エンジンへのシグナルなので、切替の保証はありません。旧ホスト全体を対象とする転送やSearch Consoleのホスト単位のアドレス変更は、BOSSデコーダーの移行を伴わない限り使いません。
+5. 切替承認後に新sitemapをSearch Consoleへ送信し、URL検査で代表ページのGoogle選択canonical、インデックス状況、クロールエラーを確認します。旧URLと新URLの検索流入も追跡します。[Google Search Centralのサイト移行ガイド](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)
 
 ## 6. 開発プレビューとCloudflare Access
 
@@ -106,14 +110,23 @@ Wrangler自体の設定検証は、認証不要・デプロイなしの`npx wran
 
 ## 9. 承認後の本番公開手順
 
-1. Draft PRの差分、GitHub Actions、ローカル検証結果を確認します。
-2. Cloudflare管理画面のPreview Builds、Version/Preview URLs、Custom Domainsが無効であることを再確認します。
-3. 正規URLを決め、必要ならcanonical・Open Graph URL・sitemap変更を別PRで検証します。
-4. `workers_dev`を`true`へ変更する公開専用PRを作り、`preview_urls`は`false`のまま維持します。
-5. オーナーが公開内容と設定を承認した後だけPRをmergeします。`main`へのpushでProduction build/deployが実行されます。
-6. `https://retuneworks.retuneworks.workers.dev/`で主要ページ、CSS、JavaScript、画像、404、robots.txt、sitemap、レスポンスヘッダーを確認します。
-7. GitHub Pagesが引き続き正常であることを確認します。
-8. 問題があれば`workers_dev: false`へ戻す修正PRを作成し、直接`main`を書き換えません。
+1. Draft PRの差分、GitHub Actions、ローカル検証を確認します。Cloudflareで本番ビルドの対象が `main` であること、Preview BuildsとVersion / Preview URLsが無効で、追加ルートがないことを再確認します。
+2. オーナーの一般公開承認後に公開PRをReadyにしてマージします。Git連携による `main` のProduction build/deployを待ち、マージSHAとCloudflareのBuild ID・Version ID、GitHub Pagesのジョブ結果を照合します。
+3. 公開後の検証をすぐに実施し、以下の確認項目と結果を記録します。
+
+### 公開後の確認
+
+- `https://retuneworks.retuneworks.workers.dev/` と主要ページ・記事が200、`/about` が `/about/` へ転送、存在しないページは専用本文付き404であることを確認します。
+- ブラウザのデスクトップ・モバイル表示で画像、CSS、モバイルメニューと主要導線を確認します。CSS・JS・画像を直接GETし、200と想定するContent-Typeを確認します。
+- `curl -sS -D - -o /dev/null https://retuneworks.retuneworks.workers.dev/` で、CSP、Permissions-Policy、Referrer-Policy、`X-Content-Type-Options: nosniff`、`X-Frame-Options: DENY` の値を `cloudflare/_headers` と比較します。Windowsでは `curl.exe` と `NUL` を使用します。代表ページ・JSでも確認します。
+- `/docs/cloudflare-workers-migration.md`、`/scripts/build-cloudflare.mjs`、`/wrangler.jsonc`、`/.env`、`/_headers` は配信されず404になること、取得したVersion IDに対応するVersion URLでサイトが配信されないことを確認します。
+- robots.txtとsitemap.xmlが200で、この段階のcanonical・sitemap参照先がGitHub Pagesであることを確認します。楽器ページのBOSSリンクが従来どおりGitHub Pages上のデコーダーを開き、既存GitHub Pagesの主要ページとBOSSの4 URLが引き続き応答することを確認します。
+
+### 緊急時の公開停止
+
+1. Cloudflareの `retuneworks` → **Settings → Domains & Routes** でProductionの `workers.dev` を **Disable** にし、未認証の外部アクセスでサイト本文を配信しなくなったことを確認します。Preview / Version URLsも無効であることを確認します。
+2. `workers_dev: true` のままの再デプロイは公開を復活させます。停止設定を反映するまで、Productionの **Disable builds** をONとして後続ビルドを一時停止し、進行中のビルドがあれば停止可否と結果を確認します。実行中のデプロイ後にもURLを再確認します。
+3. `workers_dev: false` に戻す修正PRを作り、`preview_urls: false` を維持して検証・承認後にマージします。停止設定が最新mainに入ったことを確認してからProduction buildsを再開します。次のデプロイが停止設定のSHAを対象とすること、Production URLが非公開でGitHub Pagesは200であることを確認します。
 
 ## 10. 公式資料
 

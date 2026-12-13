@@ -35,8 +35,12 @@ function digest(file) {
 }
 
 assert.equal(config.name, 'retuneworks');
-assert.equal(config.workers_dev, false, 'workers.dev must stay disabled during migration preparation');
-assert.equal(config.preview_urls, false, 'Version and Preview URLs must stay disabled during migration preparation');
+// Keep the switch explicit in both the launch and emergency shutdown states.
+assert.equal(typeof config.workers_dev, 'boolean', 'workers_dev must be explicitly true or false');
+assert.equal(config.preview_urls, false, 'Version and Preview URLs must stay disabled');
+for (const key of ['main', 'route', 'routes', 'env']) {
+  assert.ok(!Object.hasOwn(config, key), `Unexpected Wrangler configuration: ${key}`);
+}
 assert.deepEqual(config.assets, {
   directory: './public',
   html_handling: 'auto-trailing-slash',
@@ -67,6 +71,8 @@ const required = [
 for (const path of required) assert.ok(existsSync(join(output, path)), `Missing required output: ${path}`);
 
 const headers = readFileSync(join(output, '_headers'), 'utf8');
+assert.equal(digest(join(output, '_headers')), digest(join(root, 'cloudflare', '_headers')),
+  'Output _headers differs from its reviewed source');
 for (const header of [
   'Content-Security-Policy:', 'Permissions-Policy:', 'Referrer-Policy:',
   'X-Content-Type-Options:', 'X-Frame-Options:',
