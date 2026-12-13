@@ -32,3 +32,5 @@ jobs:
         run: |
           node scripts/build-cloudflare.mjs
           node scripts/check-cloudflare-build.mjs
+      - name: Test Cloudflare output over HTTP
+        run: node scripts/check-preview.mjs --cloudflare-output

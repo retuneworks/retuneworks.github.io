@@ -1,0 +1,57 @@
+# 公式HPのSEO移行 URL対応表
+
+移行PR作成時点の公式HP 51ページ。旧ホストの各ページは新URLをcanonicalに指定し、本文を配信します。BOSSデコーダーの4 URL、404ページ、所有権確認HTMLは移行対象外です。
+
+| 旧URL | 新URL |
+| --- | --- |
+| [/about/（旧）](https://retuneworks.github.io/about/) | [/about/（新）](https://retuneworks.retuneworks.workers.dev/about/) |
+| [/ai/（旧）](https://retuneworks.github.io/ai/) | [/ai/（新）](https://retuneworks.retuneworks.workers.dev/ai/) |
+| [/ai/journal/ai-brainstorming/（旧）](https://retuneworks.github.io/ai/journal/ai-brainstorming/) | [/ai/journal/ai-brainstorming/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/ai-brainstorming/) |
+| [/ai/journal/ai-business-tool-building/（旧）](https://retuneworks.github.io/ai/journal/ai-business-tool-building/) | [/ai/journal/ai-business-tool-building/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/ai-business-tool-building/) |
+| [/ai/journal/ai-checklists/（旧）](https://retuneworks.github.io/ai/journal/ai-checklists/) | [/ai/journal/ai-checklists/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/ai-checklists/) |
+| [/ai/journal/ai-coding-beginners/（旧）](https://retuneworks.github.io/ai/journal/ai-coding-beginners/) | [/ai/journal/ai-coding-beginners/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/ai-coding-beginners/) |
+| [/ai/journal/ai-compare-options/（旧）](https://retuneworks.github.io/ai/journal/ai-compare-options/) | [/ai/journal/ai-compare-options/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/ai-compare-options/) |
+| [/ai/journal/ai-customer-replies/（旧）](https://retuneworks.github.io/ai/journal/ai-customer-replies/) | [/ai/journal/ai-customer-replies/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/ai-customer-replies/) |
+| [/ai/journal/ai-daily-reports/（旧）](https://retuneworks.github.io/ai/journal/ai-daily-reports/) | [/ai/journal/ai-daily-reports/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/ai-daily-reports/) |
+| [/ai/journal/ai-email-writing/（旧）](https://retuneworks.github.io/ai/journal/ai-email-writing/) | [/ai/journal/ai-email-writing/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/ai-email-writing/) |
+| [/ai/journal/ai-excel-basics/（旧）](https://retuneworks.github.io/ai/journal/ai-excel-basics/) | [/ai/journal/ai-excel-basics/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/ai-excel-basics/) |
+| [/ai/journal/ai-for-small-business/（旧）](https://retuneworks.github.io/ai/journal/ai-for-small-business/) | [/ai/journal/ai-for-small-business/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/ai-for-small-business/) |
+| [/ai/journal/ai-glossary/（旧）](https://retuneworks.github.io/ai/journal/ai-glossary/) | [/ai/journal/ai-glossary/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/ai-glossary/) |
+| [/ai/journal/ai-learning-support/（旧）](https://retuneworks.github.io/ai/journal/ai-learning-support/) | [/ai/journal/ai-learning-support/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/ai-learning-support/) |
+| [/ai/journal/ai-lowers-skill-barriers/（旧）](https://retuneworks.github.io/ai/journal/ai-lowers-skill-barriers/) | [/ai/journal/ai-lowers-skill-barriers/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/ai-lowers-skill-barriers/) |
+| [/ai/journal/ai-meeting-minutes/（旧）](https://retuneworks.github.io/ai/journal/ai-meeting-minutes/) | [/ai/journal/ai-meeting-minutes/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/ai-meeting-minutes/) |
+| [/ai/journal/ai-product-descriptions/（旧）](https://retuneworks.github.io/ai/journal/ai-product-descriptions/) | [/ai/journal/ai-product-descriptions/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/ai-product-descriptions/) |
+| [/ai/journal/ai-research-basics/（旧）](https://retuneworks.github.io/ai/journal/ai-research-basics/) | [/ai/journal/ai-research-basics/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/ai-research-basics/) |
+| [/ai/journal/ai-rewrite-for-reader/（旧）](https://retuneworks.github.io/ai/journal/ai-rewrite-for-reader/) | [/ai/journal/ai-rewrite-for-reader/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/ai-rewrite-for-reader/) |
+| [/ai/journal/ai-social-posts/（旧）](https://retuneworks.github.io/ai/journal/ai-social-posts/) | [/ai/journal/ai-social-posts/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/ai-social-posts/) |
+| [/ai/journal/ai-summarize-text/（旧）](https://retuneworks.github.io/ai/journal/ai-summarize-text/) | [/ai/journal/ai-summarize-text/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/ai-summarize-text/) |
+| [/ai/journal/ai-text-templates/（旧）](https://retuneworks.github.io/ai/journal/ai-text-templates/) | [/ai/journal/ai-text-templates/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/ai-text-templates/) |
+| [/ai/journal/ai-training-daily-use/（旧）](https://retuneworks.github.io/ai/journal/ai-training-daily-use/) | [/ai/journal/ai-training-daily-use/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/ai-training-daily-use/) |
+| [/ai/journal/ai-translation-overseas/（旧）](https://retuneworks.github.io/ai/journal/ai-translation-overseas/) | [/ai/journal/ai-translation-overseas/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/ai-translation-overseas/) |
+| [/ai/journal/ai-work-manual/（旧）](https://retuneworks.github.io/ai/journal/ai-work-manual/) | [/ai/journal/ai-work-manual/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/ai-work-manual/) |
+| [/ai/journal/chatgpt-dot-business/（旧）](https://retuneworks.github.io/ai/journal/chatgpt-dot-business/) | [/ai/journal/chatgpt-dot-business/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/chatgpt-dot-business/) |
+| [/ai/journal/chatgpt-dot-features/（旧）](https://retuneworks.github.io/ai/journal/chatgpt-dot-features/) | [/ai/journal/chatgpt-dot-features/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/chatgpt-dot-features/) |
+| [/ai/journal/chatgpt-dots-basics/（旧）](https://retuneworks.github.io/ai/journal/chatgpt-dots-basics/) | [/ai/journal/chatgpt-dots-basics/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/chatgpt-dots-basics/) |
+| [/ai/journal/chatgpt-dots-operations/（旧）](https://retuneworks.github.io/ai/journal/chatgpt-dots-operations/) | [/ai/journal/chatgpt-dots-operations/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/chatgpt-dots-operations/) |
+| [/ai/journal/chatgpt-dots-sales-sourcing/（旧）](https://retuneworks.github.io/ai/journal/chatgpt-dots-sales-sourcing/) | [/ai/journal/chatgpt-dots-sales-sourcing/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/chatgpt-dots-sales-sourcing/) |
+| [/ai/journal/chatgpt-dots-task-planning/（旧）](https://retuneworks.github.io/ai/journal/chatgpt-dots-task-planning/) | [/ai/journal/chatgpt-dots-task-planning/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/chatgpt-dots-task-planning/) |
+| [/ai/journal/chatgpt-files-images/（旧）](https://retuneworks.github.io/ai/journal/chatgpt-files-images/) | [/ai/journal/chatgpt-files-images/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/chatgpt-files-images/) |
+| [/ai/journal/chatgpt-image-editing/（旧）](https://retuneworks.github.io/ai/journal/chatgpt-image-editing/) | [/ai/journal/chatgpt-image-editing/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/chatgpt-image-editing/) |
+| [/ai/journal/chatgpt-image-generation/（旧）](https://retuneworks.github.io/ai/journal/chatgpt-image-generation/) | [/ai/journal/chatgpt-image-generation/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/chatgpt-image-generation/) |
+| [/ai/journal/chatgpt-image-text-extraction/（旧）](https://retuneworks.github.io/ai/journal/chatgpt-image-text-extraction/) | [/ai/journal/chatgpt-image-text-extraction/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/chatgpt-image-text-extraction/) |
+| [/ai/journal/chatgpt-pdf-summary/（旧）](https://retuneworks.github.io/ai/journal/chatgpt-pdf-summary/) | [/ai/journal/chatgpt-pdf-summary/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/chatgpt-pdf-summary/) |
+| [/ai/journal/chatgpt-task-planning/（旧）](https://retuneworks.github.io/ai/journal/chatgpt-task-planning/) | [/ai/journal/chatgpt-task-planning/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/chatgpt-task-planning/) |
+| [/ai/journal/chatgpt-web-search/（旧）](https://retuneworks.github.io/ai/journal/chatgpt-web-search/) | [/ai/journal/chatgpt-web-search/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/chatgpt-web-search/) |
+| [/ai/journal/find-ai-work-improvements/（旧）](https://retuneworks.github.io/ai/journal/find-ai-work-improvements/) | [/ai/journal/find-ai-work-improvements/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/find-ai-work-improvements/) |
+| [/ai/journal/first-chatgpt/（旧）](https://retuneworks.github.io/ai/journal/first-chatgpt/) | [/ai/journal/first-chatgpt/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/first-chatgpt/) |
+| [/ai/journal/improve-chatgpt-answer/（旧）](https://retuneworks.github.io/ai/journal/improve-chatgpt-answer/) | [/ai/journal/improve-chatgpt-answer/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/improve-chatgpt-answer/) |
+| [/ai/journal/（旧）](https://retuneworks.github.io/ai/journal/) | [/ai/journal/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/) |
+| [/ai/journal/life-with-ai/（旧）](https://retuneworks.github.io/ai/journal/life-with-ai/) | [/ai/journal/life-with-ai/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/life-with-ai/) |
+| [/ai/journal/prompt-basics/（旧）](https://retuneworks.github.io/ai/journal/prompt-basics/) | [/ai/journal/prompt-basics/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/prompt-basics/) |
+| [/ai/journal/safe-ai-basics/（旧）](https://retuneworks.github.io/ai/journal/safe-ai-basics/) | [/ai/journal/safe-ai-basics/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/safe-ai-basics/) |
+| [/ai/journal/senior-ai-voice/（旧）](https://retuneworks.github.io/ai/journal/senior-ai-voice/) | [/ai/journal/senior-ai-voice/（新）](https://retuneworks.retuneworks.workers.dev/ai/journal/senior-ai-voice/) |
+| [/buy/（旧）](https://retuneworks.github.io/buy/) | [/buy/（新）](https://retuneworks.retuneworks.workers.dev/buy/) |
+| [/contact/（旧）](https://retuneworks.github.io/contact/) | [/contact/（新）](https://retuneworks.retuneworks.workers.dev/contact/) |
+| [/（旧）](https://retuneworks.github.io/) | [/（新）](https://retuneworks.retuneworks.workers.dev/) |
+| [/instruments/（旧）](https://retuneworks.github.io/instruments/) | [/instruments/（新）](https://retuneworks.retuneworks.workers.dev/instruments/) |
+| [/instruments/journal/（旧）](https://retuneworks.github.io/instruments/journal/) | [/instruments/journal/（新）](https://retuneworks.retuneworks.workers.dev/instruments/journal/) |

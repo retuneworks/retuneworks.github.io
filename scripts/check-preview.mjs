@@ -47,10 +47,15 @@ const blocked = [
   '/assets/%2e%2e/index.html', '/ai/../index.html', '/ai/./index.html',
   '/ai%2findex.html', '/ai%5cindex.html', '/ai/%252e%252e/index.html',
   '/assets/css/style.css%3A%3A%24DATA', '/ai/index.html%20', '/AI/index.html',
-  '//ai/index.html',
+  '//ai/index.html', '/cloudflare/sitemap.xml', '/cloudflare/robots.txt', '/_headers',
 ];
 
-await withPreview(undefined, async (port) => {
+const useCloudflareOutput = process.argv.includes('--cloudflare-output');
+const directory = useCloudflareOutput ? new URL('../public/', import.meta.url) : undefined;
+const canonicalOrigin = 'https://retuneworks.retuneworks.workers.dev';
+const sitemapOrigin = useCloudflareOutput ? canonicalOrigin : 'https://retuneworks.github.io';
+
+await withPreview(directory, async (port) => {
   for (const route of routes) {
     const result = await get(port, route);
     assert.equal(result.status, 200, route);
@@ -62,6 +67,18 @@ await withPreview(undefined, async (port) => {
   const missing = await get(port, '/definitely-not-a-page/');
   assert.equal(missing.status, 404);
   assert.equal(missing.body, (await get(port, '/404.html')).body);
+  for (const path of ['/', '/ai/', '/instruments/']) {
+    const page = await get(port, path);
+    assert.ok(page.body.includes(`rel="canonical" href="${canonicalOrigin}${path}"`), path);
+  }
+  const robots = await get(port, '/robots.txt');
+  assert.equal(robots.body.replace(/\r\n/g, '\n'),
+    `User-agent: *\nAllow: /\n\nSitemap: ${sitemapOrigin}/sitemap.xml\n`);
+  const sitemap = await get(port, '/sitemap.xml');
+  assert.equal(sitemap.body.includes(`<loc>${canonicalOrigin}/</loc>`), useCloudflareOutput);
+  assert.equal(sitemap.body.includes('/boss-serial-decoder/en/about.html</loc>'), !useCloudflareOutput);
+  const instruments = await get(port, '/instruments/');
+  assert.ok(instruments.body.includes('href="https://retuneworks.github.io/boss-serial-decoder/en/"'));
 
   for (const path of blocked) {
     assert.equal((await get(port, path)).status, 404, path);

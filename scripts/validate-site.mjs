@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const siteOrigin = 'https://retuneworks.github.io';
+const canonicalOrigin = 'https://retuneworks.retuneworks.workers.dev';
 const excluded = new Set(['.git', '.github', '.codex', 'node_modules', 'public', 'scripts']);
 const externalSameOriginPrefixes = ['/boss-serial-decoder/'];
 const errors = [];
@@ -46,8 +47,8 @@ function localTarget(source, raw) {
   } catch {
     return { error: `invalid URL '${value}'` };
   }
-  if (url.origin !== siteOrigin) return null;
-  if (externalSameOriginPrefixes.some((prefix) => url.pathname.startsWith(prefix))) return null;
+  if (![siteOrigin, canonicalOrigin].includes(url.origin)) return null;
+  if (url.origin === siteOrigin && externalSameOriginPrefixes.some((prefix) => url.pathname.startsWith(prefix))) return null;
   const decoded = decodeURIComponent(url.pathname).replace(/^\//, '');
   let target = resolve(root, decoded);
   if (target !== root && !target.startsWith(root + sep)) return { error: `path escapes repository: '${value}'` };
@@ -125,13 +126,15 @@ for (const file of allFiles.filter((item) => ['.js', '.mjs'].includes(extname(it
   if (check.status !== 0) errors.push(`${projectPath(file)}: JavaScript syntax error\n${check.stderr.trim()}`);
 }
 
-const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
+const sitemap = readFileSync(join(root, 'cloudflare', 'sitemap.xml'), 'utf8');
 const sitemapUrls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]));
 for (const file of pageFiles.filter((item) => item.endsWith(`${sep}index.html`))) {
   const content = readFileSync(file, 'utf8');
-  if (/name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(content)) continue;
+  if ([...content.matchAll(/<meta\b[^>]*>/gi)].some(([tag]) =>
+    ['robots', 'googlebot'].includes(attr(tag, 'name')?.toLowerCase()) &&
+    /\bnoindex\b/i.test(attr(tag, 'content') ?? ''))) continue;
   const rel = projectPath(dirname(file));
-  const url = `${siteOrigin}/${rel ? `${rel}/` : ''}`;
+  const url = `${canonicalOrigin}/${rel ? `${rel}/` : ''}`;
   if (!sitemapUrls.has(url)) errors.push(`sitemap.xml: missing ${url}`);
 }
 

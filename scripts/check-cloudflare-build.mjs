@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const output = join(root, 'public');
 const config = JSON.parse(readFileSync(join(root, 'wrangler.jsonc'), 'utf8'));
+const cloudflareFiles = new Set(['robots.txt', 'sitemap.xml']);
 const forbiddenNames = new Set([
   '.env', '.git', '.github', '.gitignore', '.nojekyll',
   'AGENTS.md', 'README.md', 'cloudflare', 'docs', 'scripts', 'wrangler.jsonc',
@@ -56,7 +57,7 @@ for (const name of forbiddenNames) assert.ok(!existsSync(join(output, name)), `F
 for (const file of files) {
   const path = outputPath(file);
   if (path === '_headers') continue;
-  const source = join(root, path);
+  const source = cloudflareFiles.has(path) ? join(root, 'cloudflare', path) : join(root, path);
   assert.ok(existsSync(source), `Output has no source counterpart: ${path}`);
   assert.ok(statSync(source).isFile(), `Output counterpart is not a file: ${path}`);
   assert.equal(digest(file), digest(source), `Output differs from source: ${path}`);

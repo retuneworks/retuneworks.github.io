@@ -1,6 +1,6 @@
 # RETUNE WORKS 開発・更新・運用ガイド
 
-このサイトは静的なHTML / CSS / Vanilla JavaScriptをGitHub Pagesで公開します。ビルドや外部サービスは不要です。GitHubリポジトリを唯一の共有元とし、WindowsローカルとCodex Cloudの変更は必ず開発ブランチとPull Requestを経由させます。
+このサイトは静的なHTML / CSS / Vanilla JavaScriptをCloudflare Workersで主公開し、GitHub Pagesでも既存URLの配信を継続します。両方のHTMLはCloudflareの対応URLをcanonicalに指定します。GitHubリポジトリを唯一の共有元とし、変更は開発ブランチとPull Requestを経由させます。
 
 ## 1. 共通の安全な更新フロー
 
@@ -8,7 +8,7 @@
 2. 作業開始前に`git status --short --branch`を確認し、既存の未コミット変更を保全します。
 3. 新規作業は、GitHub上の最新の`main`を確認し、そこから`codex/<task-name>`ブランチを作ります。Windowsでは`git fetch origin`、外部ネットワークをOFFにしたCodex Cloudでは後述のGitHub連携を使います。既存PRの続きはPRの開発ブランチを使います。
 4. HTML、CSS、画像、記事を編集します。URLを変えず、既存の構成を維持します。
-5. 公開ページを追加・削除・移動した場合は`python scripts/generate_sitemap.py`を実行します。
+5. 公開ページを追加・更新・削除・移動した場合は`python scripts/generate_sitemap.py`を実行し、両サイトマップの差分を確認します。
 6. `node scripts/validate-site.mjs --require-python`と`node scripts/check-preview.mjs`を実行します。
 7. Cloudflare向けの変更を含む場合は、`node scripts/build-cloudflare.mjs`と`node scripts/check-cloudflare-build.mjs`も実行します。
 8. 手動プレビューをデスクトップ幅とスマートフォン幅で確認します。
@@ -126,4 +126,4 @@ Cloud側でポート `3000` のHTTP Previewが設定されていることを確�
 - 不具合時: 問題のcommitを直接書き換えず、revertまたは修正PRを作成して同じ検証を通します。
 - CloudからGitHubへの操作が403になる場合は、エラーを確認します。`CONNECT tunnel failed` はプロキシ接続の拒否です。GitHubがリポジトリ権限を拒否した場合は、SettingsのGitHub接続と対象リポジトリの許可を確認します。ネットワーク制限の解除や個人アクセストークンの発行・保存を前提にしません。
 
-Cloudflare Workersへの移行作業は [Cloudflare Workers移行ガイド](cloudflare-workers-migration.md) に従います。移行準備中は`workers.dev`、Version URL、Preview URL、Preview Buildsを無効のまま維持し、オーナー承認前に本番デプロイや公開URLの有効化を行いません。
+Cloudflare Workersの公開・SEO運用は [Cloudflare Workers移行ガイド](cloudflare-workers-migration.md) に従います。Productionの `workers.dev` は有効とし、Version URL、Preview URL、Preview Buildsは無効を維持します。

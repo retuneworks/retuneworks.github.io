@@ -15,8 +15,11 @@
 !/docs/
 !/docs/development-and-operations.md
 !/docs/cloudflare-workers-migration.md
+!/docs/seo-url-map.md
 !/cloudflare/
 !/cloudflare/_headers
+!/cloudflare/robots.txt
+!/cloudflare/sitemap.xml
 !/scripts/
 /scripts/*
 !/scripts/build-cloudflare.mjs

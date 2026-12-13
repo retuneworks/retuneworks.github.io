@@ -1,8 +1,8 @@
 # Cloudflare Workers Static Assets 移行ガイド
 
-確認日: 2026-12-13
+SEO移行PR作成日: 2026-12-13
 
-このガイドは、既存のGitHub Pagesを停止せず、Cloudflare Workers Static Assetsへの移行を段階的に進めるための運用基準です。準備段階ではCloudflareへのデプロイ、`workers.dev` Production URL、Version URL、Preview URL、Preview Buildsを有効化しません。
+Cloudflare Workers Static Assetsで公式HPを公開し、GitHub Pagesの既存URLを並行運用します。SEO移行の本番反映は、オーナーが承認したPRをマージして行います。
 
 ## 1. 構成と公開範囲
 
@@ -25,14 +25,14 @@ Cloudflareへ含めるもの:
 
 ## 2. Wrangler設定
 
-`wrangler.jsonc`の公開準備ブランチには次の設定を含めます。
+`wrangler.jsonc`の公開設定は次のとおりです。
 
 - Worker名: `retuneworks`
 - Static Assets directory: `./public`
 - HTML handling: `auto-trailing-slash`
 - Not found handling: `404-page`
 - Worker-first routing: `false`
-- `workers_dev`: `true`（公開承認後にPRをマージすると反映。停止時は `false`）
+- `workers_dev`: `true`（停止時は `false`）
 - `preview_urls`: `false`
 
 `auto-trailing-slash`は既存の`/about/`のようなディレクトリURLと`index.html`構成を維持します。`404-page`は最寄りの`404.html`を404ステータスで返します。Workerスクリプトを置かず、静的アセットを直接配信するため、将来APIを追加するまでは`run_worker_first`を有効にしません。
@@ -41,7 +41,7 @@ Cloudflareへ含めるもの:
 
 ## 3. Cloudflare管理画面の設定値
 
-準備・検証中は次の値にします。
+現在の公開構成では次の値を使います。
 
 | 項目 | 設定値 |
 | --- | --- |
@@ -53,11 +53,11 @@ Cloudflareへ含めるもの:
 | Deploy command | `npx wrangler deploy` |
 | Build variables / secrets | なし |
 | Preview Builds | 無効 |
-| Production `workers.dev` URL | 無効 |
+| Production `workers.dev` URL | 有効 |
 | Version / Preview URLs | 無効 |
 | Custom Domains | なし |
 
-Production branchへのpushはBuild command後にDeploy commandを実行します。したがって、この準備PRはDraftのままにし、本番デプロイを承認するまでmergeしません。ブランチ用Preview Buildsも無効のままにします。
+Production branchへのpushはBuild command後にDeploy commandを実行します。SEO移行PRはオーナーが本番反映を承認するまでDraftのままにします。Preview Buildsは無効を維持します。
 
 ## 4. セキュリティ
 
@@ -67,13 +67,32 @@ Cloudflare出力の`_headers`で、CSP、クリックジャッキング防止、
 
 ## 5. SEO移行方針
 
-準備段階ではcanonical、Open Graph URL、sitemap、robots.txtを`https://retuneworks.github.io/`のまま維持します。これにより、非公開のCloudflare URLを検索エンジンへ先行通知しません。
+正規URLは `https://retuneworks.retuneworks.workers.dev/` です。[旧URLと新URLの対応表](seo-url-map.md) に今回の51ページを記載しています。Cloudflareでは自己参照canonical、GitHub Pagesでは対応するCloudflareページへのクロスドメインcanonicalを返します。共用HTMLの `og:url` と既存の `og:image` もCloudflareに向けます。サイト内の通常の遷移は相対URLを用い、BOSSへのリンクはGitHub Pagesの絶対URLを維持します。
 
-1. 一般公開直後は両ホストで既存のGitHub Pagesを指すcanonical、OG、sitemap、robots.txtを維持します。Cloudflareの配信を確認してから、恒久的な正規URLをオーナーが決定します。
-2. SEO切替の別PRで公式HPの旧URLと新URLをページ単位で対応づけます。新ホストでは自己参照canonical、OG URL・画像URL、新ホストのsitemapとrobots.txt、内部リンク、Search Console所有権確認を揃えます。GitHub Pagesを維持しながらホスト別の成果物を検証し、404・確認用HTMLを新sitemapへ列挙しません。
-3. BOSSデコーダーは別プロジェクトです。`/boss-serial-decoder/` 配下へのリンクと既存GitHub側sitemapの4件は元のURLを維持し、Cloudflare側の新sitemapへ含めません。sitemap生成・検証のオリジンを一括置換せず、公式HPのURLと外部プロジェクトのURLを区別します。
-4. 旧ホストで正規URLを切り替える際は、公式HPの旧URLから対応する新URLへの恒久リダイレクト（301/308）がGitHub Pages維持の条件下で実現可能かを確認します。実現できない場合は旧ページを残して新URLへのcanonicalを検討します。canonicalは検索エンジンへのシグナルなので、切替の保証はありません。旧ホスト全体を対象とする転送やSearch Consoleのホスト単位のアドレス変更は、BOSSデコーダーの移行を伴わない限り使いません。
-5. 切替承認後に新sitemapをSearch Consoleへ送信し、URL検査で代表ページのGoogle選択canonical、インデックス状況、クロールエラーを確認します。旧URLと新URLの検索流入も追跡します。[Google Search Centralのサイト移行ガイド](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)
+GitHub Pagesは静的ホスティングで、現在のリポジトリ直下からの公開構成には、個別パスに対する任意のHTTP 301/308を設定する手段がありません。旧ページは200で配信を継続し、JavaScript転送やホスト全体の転送、Search Consoleのアドレス変更は使いません。canonicalは検索エンジンへのシグナルで、恒久リダイレクトと同じ移行効果や切替時期は保証されません。旧ページを一律に `noindex` またはrobots.txtで遮断しません。[GitHub Pagesの概要](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) · [Googleのサイト移行ガイド](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)
+
+| ホスト | 配信元 | `/sitemap.xml` |
+| --- | --- | --- |
+| GitHub Pages | リポジトリ直下の `robots.txt` と `sitemap.xml` | BOSSデコーダーの既存4 URL |
+| Cloudflare | `cloudflare/` の両ファイルを `public/` 直下にコピー | 正規化された公式HP 51 URL |
+
+両ホストのrobots.txtはクロールを許可し、自ホストのサイトマップを参照します。旧公式HPのURLは正規URLを列挙する方針に従って旧サイトマップから外し、監視には対応表と旧Search Consoleプロパティを使用します。CloudflareのサイトマップからはBOSS、404、所有権確認ファイル、noindexページ、運用ファイルを除外します。両サイトマップは同じPythonスクリプトで生成し、Cloudflareに配信するファイルは内容を検証済みのソースとSHA-256で照合します。
+
+### 商品・記事の追加
+
+公開許可リストのカテゴリ配下に `index.html` を作り、そのディレクトリURLをCloudflare上のcanonicalと `og:url` に指定します。新カテゴリを追加する場合はビルド、プレビュー、サイトマップ生成の許可範囲を合わせてレビューします。商品詳細・販売済みアーカイブ・記事の追加や重要な内容更新では `python scripts/generate_sitemap.py` を実行し、両サイトマップの差分を確認します。インデックス対象外のページは `noindex` を指定します。`lastmod` はHTMLの変更履歴を参照し、今回のホスト名・`og:url` の変更と問い合わせリンクの相対化を除外します。画像だけを重要更新した場合は、該当ページの更新として内容も見直します。
+
+### 承認後のSearch Console操作
+
+1. URLプレフィックスに `https://retuneworks.retuneworks.workers.dev/` を追加します。旧GitHub Pagesプロパティは保持します。
+2. 既存のGoogle確認HTMLは両ホストで配信を維持します。新プロパティの確認画面で別ファイルが指定された場合は、オーナーがそのHTMLを取得し、ファイル名・内容を維持したまま専用PRでビルドとプレビューの許可リストへ追加します。HTMLタグ方式なら指定タグをトップの `<head>` に追加するPRで対応できます。
+3. マージ後のHTTP確認を終えてから、新プロパティで `sitemap.xml` を送信します。旧プロパティでは同じ旧サイトマップURLを継続利用し、BOSSの登録を維持します。
+4. URL検査で新旧のホーム、代表記事、楽器ページを確認します。新URLのライブテストで取得可否とユーザー指定canonicalを確認し、代表ページは必要に応じてインデックス登録をリクエストします。Google選択canonicalは再クロール・インデックス処理後の結果で確認します。
+5. 両プロパティのページ登録、クリック、表示回数を比較し、BOSSのパスは別集計にします。ホスト単位のアドレス変更は実行しません。[所有権確認](https://support.google.com/webmasters/answer/9008080) · [URL検査](https://support.google.com/webmasters/answer/9012289) · [サイトマップレポート](https://support.google.com/webmasters/answer/7451001)
+
+### マージ後の確認とロールバック
+
+GitHub PagesとCloudflareの自動デプロイを同じマージSHAで確認します。両ホストで代表ページの200とcanonical・OG、各robots.txtとサイトマップ、BOSSの4 URL、Google確認ファイル、Cloudflareの404とヘッダーを確認します。SEO設定に問題があれば、SEO移行PRをrevertするPRで共用HTML、旧サイトマップ、Cloudflareビルド設定をセットで戻します。両自動デプロイと旧canonicalの復旧を確認し、既に送信した新サイトマップはSearch Consoleで状態を見直します。公開経路そのものの緊急停止は第9節の手順を使います。
 
 ## 6. 開発プレビューとCloudflare Access
 
@@ -104,6 +123,7 @@ node scripts/validate-site.mjs --require-python
 node scripts/check-preview.mjs
 node scripts/build-cloudflare.mjs
 node scripts/check-cloudflare-build.mjs
+node scripts/check-preview.mjs --cloudflare-output
 ```
 
 Wrangler自体の設定検証は、認証不要・デプロイなしの`npx wrangler deploy --dry-run`で行います。通常の`npx wrangler deploy`は承認前に実行しません。
@@ -120,7 +140,7 @@ Wrangler自体の設定検証は、認証不要・デプロイなしの`npx wran
 - ブラウザのデスクトップ・モバイル表示で画像、CSS、モバイルメニューと主要導線を確認します。CSS・JS・画像を直接GETし、200と想定するContent-Typeを確認します。
 - `curl -sS -D - -o /dev/null https://retuneworks.retuneworks.workers.dev/` で、CSP、Permissions-Policy、Referrer-Policy、`X-Content-Type-Options: nosniff`、`X-Frame-Options: DENY` の値を `cloudflare/_headers` と比較します。Windowsでは `curl.exe` と `NUL` を使用します。代表ページ・JSでも確認します。
 - `/docs/cloudflare-workers-migration.md`、`/scripts/build-cloudflare.mjs`、`/wrangler.jsonc`、`/.env`、`/_headers` は配信されず404になること、取得したVersion IDに対応するVersion URLでサイトが配信されないことを確認します。
-- robots.txtとsitemap.xmlが200で、この段階のcanonical・sitemap参照先がGitHub Pagesであることを確認します。楽器ページのBOSSリンクが従来どおりGitHub Pages上のデコーダーを開き、既存GitHub Pagesの主要ページとBOSSの4 URLが引き続き応答することを確認します。
+- robots.txtとsitemap.xmlが200で、自ホストのサイトマップを参照すること、両ホストの公式HPページがCloudflareの対応URLをcanonicalに指定することを確認します。楽器ページのBOSSリンクが従来どおりGitHub Pages上のデコーダーを開き、GitHub Pagesの主要ページとBOSSの4 URLが応答することを確認します。
 
 ### 緊急時の公開停止
 
