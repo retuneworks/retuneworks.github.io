@@ -19,11 +19,11 @@ if (toggle && nav) {
 if (document.documentElement.lang === 'ja') {
   const navList = document.querySelector('.site-nav .nav-list');
   if (navList && !navList.querySelector('a[href="/buy/"]')) {
-    const aiItem = navList.querySelector('a[href="/ai/"]')?.closest('li');
-    if (aiItem) {
+    const aboutItem = navList.querySelector('a[href="/about/"]')?.closest('li');
+    if (aboutItem) {
       const buyItem = document.createElement('li');
       buyItem.innerHTML = '<a href="/buy/">買取</a>';
-      navList.insertBefore(buyItem, aiItem);
+      navList.insertBefore(buyItem, aboutItem);
     }
   }
 

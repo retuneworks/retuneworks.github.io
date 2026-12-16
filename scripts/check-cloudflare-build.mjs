@@ -5,10 +5,12 @@ import { createHash } from 'node:crypto';
 import { existsSync, lstatSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { extname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { aiRedirects } from './ai-redirects.mjs';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const output = join(root, 'public');
 const config = JSON.parse(readFileSync(join(root, 'wrangler.jsonc'), 'utf8'));
+const cloudflareFiles = new Set(['robots.txt', 'sitemap.xml']);
 const forbiddenNames = new Set([
   '.env', '.git', '.github', '.gitignore', '.nojekyll',
   'AGENTS.md', 'README.md', 'cloudflare', 'docs', 'scripts', 'wrangler.jsonc',
@@ -55,8 +57,8 @@ assert.ok(files.length > 0, 'public/ is empty');
 for (const name of forbiddenNames) assert.ok(!existsSync(join(output, name)), `Forbidden output entry: ${name}`);
 for (const file of files) {
   const path = outputPath(file);
-  if (path === '_headers') continue;
-  const source = join(root, path);
+  if (path === '_headers' || path === '_redirects') continue;
+  const source = cloudflareFiles.has(path) ? join(root, 'cloudflare', path) : join(root, path);
   assert.ok(existsSync(source), `Output has no source counterpart: ${path}`);
   assert.ok(statSync(source).isFile(), `Output counterpart is not a file: ${path}`);
   assert.equal(digest(file), digest(source), `Output differs from source: ${path}`);
@@ -71,6 +73,9 @@ const required = [
 for (const path of required) assert.ok(existsSync(join(output, path)), `Missing required output: ${path}`);
 
 const headers = readFileSync(join(output, '_headers'), 'utf8');
+const redirects = readFileSync(join(output, '_redirects'), 'utf8');
+assert.equal(redirects, aiRedirects(root));
+assert.equal(redirects.trimEnd().split('\n').length, 135);
 assert.equal(digest(join(output, '_headers')), digest(join(root, 'cloudflare', '_headers')),
   'Output _headers differs from its reviewed source');
 for (const header of [

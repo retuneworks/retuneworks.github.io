@@ -17,6 +17,8 @@
 !/docs/cloudflare-workers-migration.md
 !/cloudflare/
 !/cloudflare/_headers
+!/cloudflare/robots.txt
+!/cloudflare/sitemap.xml
 !/scripts/
 /scripts/*
 !/scripts/build-cloudflare.mjs
@@ -25,6 +27,8 @@
 !/scripts/preview.mjs
 !/scripts/validate-site.mjs
 !/scripts/check-preview.mjs
+!/scripts/ai-redirects.mjs
+!/scripts/check-ai-redirects.mjs
 !/about/
 !/ai/
 !/assets/

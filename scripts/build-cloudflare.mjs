@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 
-import { copyFileSync, lstatSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
+import { copyFileSync, lstatSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { aiRedirects } from './ai-redirects.mjs';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const output = join(root, 'public');
@@ -10,8 +11,6 @@ const rootFiles = new Set([
   '404.html',
   'google476f69f4de5fff6d.html',
   'index.html',
-  'robots.txt',
-  'sitemap.xml',
 ]);
 const pageDirectories = new Set(['about', 'ai', 'buy', 'contact', 'instruments']);
 const assetExtensions = new Map([
@@ -80,6 +79,9 @@ for (const kind of assetExtensions.keys()) {
   assertAssetTree(kind);
   copy(join(root, 'assets', kind), join(output, 'assets', kind));
 }
-copy(join(root, 'cloudflare', '_headers'), join(output, '_headers'));
+for (const name of ['_headers', 'robots.txt', 'sitemap.xml']) {
+  copy(join(root, 'cloudflare', name), join(output, name));
+}
+writeFileSync(join(output, '_redirects'), aiRedirects(root));
 
 console.log('Built Cloudflare static assets in public/ from the explicit publish allowlist.');
