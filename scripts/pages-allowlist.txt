@@ -1,4 +1,3 @@
-.nojekyll
 404.html
 about/index.html
 ai/index.html

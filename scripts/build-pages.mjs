@@ -13,9 +13,9 @@ const secrets = [
   /\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|AKIA[A-Z0-9]{16}|sk-(?:proj-)?[A-Za-z0-9_-]{25,})\b/,
   /(?:api[_-]?key|api[_-]?token|access[_-]?token|password|secret)\s*[:=]\s*["'][^\s"']{14,}["']/i,
 ];
-const allowedPath = /^(?:\.nojekyll|404\.html|index\.html|robots\.txt|sitemap\.xml|favicon\.ico|google[0-9a-f]+\.html|(?:about|ai|buy|contact|instruments)\/(?:[a-z0-9-]+\/)*index\.html|assets\/(?:css|images|js)\/(?:[a-z0-9_-]+\/)*[a-z0-9_.-]+\.(?:css|js|gif|ico|jpe?g|png|svg|webp))$/i;
+const allowedPath = /^(?:404\.html|index\.html|robots\.txt|sitemap\.xml|favicon\.ico|google[0-9a-f]+\.html|(?:about|ai|buy|contact|instruments)\/(?:[a-z0-9-]+\/)*index\.html|assets\/(?:css|images|js)\/(?:[a-z0-9_-]+\/)*[a-z0-9_.-]+\.(?:css|js|gif|ico|jpe?g|png|svg|webp))$/i;
 assert.equal(new Set(list).size, list.length, 'Duplicate Pages allowlist entry');
-for (const file of ['.nojekyll', 'index.html', '404.html', 'robots.txt', 'sitemap.xml', 'google476f69f4de5fff6d.html']) {
+for (const file of ['index.html', '404.html', 'robots.txt', 'sitemap.xml', 'google476f69f4de5fff6d.html']) {
   assert.ok(list.includes(file), 'Missing required Pages file: ' + file);
 }
 
@@ -33,7 +33,7 @@ function verifyTree(directory, prefix = '') {
 
 for (const file of list) {
   assert.match(file, allowedPath);
-  if (file !== '.nojekyll') assert.doesNotMatch(file, /(?:^|\/)\.|\.\./, file);
+  assert.doesNotMatch(file, /(?:^|\/)\.|\.\./, file);
   const source = join(root, file);
   assert.ok(realpathSync(source) === source && lstatSync(source).isFile(), file);
   if (/\.(?:css|html|js|svg|txt|xml)$/i.test(file)) {
