@@ -127,3 +127,11 @@ Cloud側でポート `3000` のHTTP Previewが設定されていることを確�
 - CloudからGitHubへの操作が403になる場合は、エラーを確認します。`CONNECT tunnel failed` はプロキシ接続の拒否です。GitHubがリポジトリ権限を拒否した場合は、SettingsのGitHub接続と対象リポジトリの許可を確認します。ネットワーク制限の解除や個人アクセストークンの発行・保存を前提にしません。
 
 Cloudflare Workersの公開・SEO運用は [Cloudflare Workers移行ガイド](cloudflare-workers-migration.md) に従います。Productionの `workers.dev` は有効とし、Version URL、Preview URL、Preview Buildsは無効を維持します。
+
+## GitHub Pagesの公開成果物
+
+GitHub Pagesには、scripts/pages-allowlist.txt に列挙したファイルだけを scripts/build-pages.mjs で pages-public/ に出力します。新しいページや画像の追加時は、個々のパスと必要性をPRで確認します。検証は成果物の一覧、SHA-256、秘密情報の既知パターンを確認します。Cloudflareのpublic/は既存の別ビルドです。
+
+初回切替は別途承認後に、公式サイトのリポジトリの Settings → Pages → Build and deployment → Source を GitHub Actions に変更し、続けて公開範囲変更PRをマージします。mainへのpushを契機に Publish GitHub Pages が検証済み成果物を自動配信します。BOSSデコーダーは別リポジトリの main /docs から配信しています。切替後は公式サイト51ページ、サイトマップとGoogle所有権確認ファイル、BOSSの4 URL、旧AI記事のcanonicalと案内、開発資料・スクリプトの404を確認します。配信に問題があれば公開元を Deploy from a branch、main / に戻して復旧します。この場合は旧配信範囲も復活します。
+
+公開成果物から除外した資料やコードも、公開GitHubリポジトリの閲覧権限には引き続き従います。

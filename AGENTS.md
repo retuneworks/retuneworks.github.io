@@ -26,6 +26,7 @@
 - Use the matching Cloudflare URL for instrument canonical and Open Graph URLs on both hosts. The 45 legacy AI pages use the matching RETUNE MANAGER URL as canonical and retain their migration notice. Their exact Cloudflare redirects are generated from those pages. Preserve links to the separate BOSS decoder at `https://retuneworks.github.io/boss-serial-decoder/`.
 - When adding, updating, moving, or removing a published page, run `python scripts/generate_sitemap.py` and review both `sitemap.xml` files. The root sitemap lists only the decoder; `cloudflare/sitemap.xml` lists the official site.
 - Keep `.nojekyll`, `robots.txt`, and existing verification files intact.
+- Review every GitHub Pages file addition in `scripts/pages-allowlist.txt`. Keep repository documentation and tooling outside the Pages artifact.
 
 ## Required checks
 
@@ -37,6 +38,8 @@ node scripts/check-preview.mjs
 node scripts/build-cloudflare.mjs
 node scripts/check-cloudflare-build.mjs
 node scripts/check-preview.mjs --cloudflare-output
+node scripts/build-pages.mjs
+node scripts/check-preview.mjs --pages-output
 ```
 
 For a manual preview:

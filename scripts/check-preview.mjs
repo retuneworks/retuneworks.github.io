@@ -2,7 +2,7 @@
 
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
-import { mkdtempSync, mkdirSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { request } from 'node:http';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
@@ -51,11 +51,23 @@ const blocked = [
 ];
 
 const useCloudflareOutput = process.argv.includes('--cloudflare-output');
-const directory = useCloudflareOutput ? new URL('../public/', import.meta.url) : undefined;
+const usePagesOutput = process.argv.includes('--pages-output');
+const directory = useCloudflareOutput ? new URL('../public/', import.meta.url)
+  : usePagesOutput ? new URL('../pages-public/', import.meta.url) : undefined;
 const canonicalOrigin = 'https://retuneworks.retuneworks.workers.dev';
 const sitemapOrigin = useCloudflareOutput ? canonicalOrigin : 'https://retuneworks.github.io';
 
 await withPreview(directory, async (port) => {
+  if (usePagesOutput) {
+    const allowlist = readFileSync(new URL('pages-allowlist.txt', import.meta.url), 'utf8').trim().split(/\r?\n/);
+    const pages = allowlist.filter(file => file.endsWith('index.html'));
+    assert.equal(pages.length, 51);
+    assert.equal(pages.filter(file => file.startsWith('ai/')).length, 45);
+    for (const file of pages) {
+      const route = '/' + file.slice(0, -'index.html'.length);
+      assert.equal((await get(port, route)).status, 200, route);
+    }
+  }
   for (const route of routes) {
     const result = await get(port, route);
     assert.equal(result.status, 200, route);
