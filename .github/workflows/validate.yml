@@ -32,3 +32,18 @@ jobs:
         run: |
           node scripts/build-cloudflare.mjs
           node scripts/check-cloudflare-build.mjs
+      - name: Test Cloudflare output over HTTP
+        run: node scripts/check-preview.mjs --cloudflare-output
+      - name: Test Cloudflare redirects on loopback
+        env:
+          WRANGLER_SEND_METRICS: "false"
+          WRANGLER_HIDE_BANNER: "true"
+        run: |
+          npx --yes wrangler@4.173.1 dev --local --ip 127.0.0.1 --port 8792 > /tmp/retune-wrangler.log 2>&1 &
+          runtime=$!
+          trap 'kill "$runtime" 2>/dev/null || true' EXIT
+          if ! curl --retry 60 --retry-delay 1 --retry-all-errors --max-time 3 --silent --fail http://127.0.0.1:8792/ --output /dev/null; then
+            cat /tmp/retune-wrangler.log
+            exit 1
+          fi
+          node scripts/check-ai-redirects.mjs

@@ -2,7 +2,7 @@
 
 ## Scope and architecture
 
-- This repository is the production source for <https://retuneworks.github.io/>.
+- This repository serves the canonical site at <https://retuneworks.retuneworks.workers.dev/> and retains the legacy pages at <https://retuneworks.github.io/>.
 - Preserve the current HTML, CSS, and Vanilla JavaScript architecture. Do not add a framework, package manager, build step, CMS, paid service, or third-party runtime unless the owner explicitly approves it.
 - Preserve the visual design, published content, URL structure, canonical URLs, and GitHub Pages deployment behavior unless the task explicitly requests a change.
 - Treat `main` as production. Never commit or push directly to `main`.
@@ -23,7 +23,8 @@
 - Use root-relative internal links and asset paths where practical.
 - Every published page must retain a unique title, meta description, canonical URL, language, and mobile viewport metadata.
 - Images must have meaningful `alt` text (or an explicitly empty `alt` for decorative images), sensible dimensions, and optimized file sizes.
-- When adding, removing, or renaming a published page, run `python scripts/generate_sitemap.py` and review `sitemap.xml`.
+- Use the matching Cloudflare URL for instrument canonical and Open Graph URLs on both hosts. The 45 legacy AI pages use the matching RETUNE MANAGER URL as canonical and retain their migration notice. Their exact Cloudflare redirects are generated from those pages. Preserve links to the separate BOSS decoder at `https://retuneworks.github.io/boss-serial-decoder/`.
+- When adding, updating, moving, or removing a published page, run `python scripts/generate_sitemap.py` and review both `sitemap.xml` files. The root sitemap lists only the decoder; `cloudflare/sitemap.xml` lists the official site.
 - Keep `.nojekyll`, `robots.txt`, and existing verification files intact.
 
 ## Required checks
@@ -35,6 +36,7 @@ node scripts/validate-site.mjs --require-python
 node scripts/check-preview.mjs
 node scripts/build-cloudflare.mjs
 node scripts/check-cloudflare-build.mjs
+node scripts/check-preview.mjs --cloudflare-output
 ```
 
 For a manual preview:
