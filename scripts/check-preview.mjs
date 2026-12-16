@@ -37,6 +37,8 @@ function get(port, path, method = 'GET') {
 
 const routes = [
   '/', '/about/', '/ai/', '/ai/journal/', '/buy/', '/instruments/', '/contact/',
+  '/instruments/catalog/', '/instruments/catalog/available/', '/instruments/catalog/sold/',
+  '/instruments/catalog/item/fender-stratocaster-black-001/',
   '/assets/css/style.css', '/assets/js/main.js', '/assets/images/ai-hero.png',
   '/sitemap.xml', '/robots.txt', '/google476f69f4de5fff6d.html',
 ];
@@ -48,6 +50,7 @@ const blocked = [
   '/ai%2findex.html', '/ai%5cindex.html', '/ai/%252e%252e/index.html',
   '/assets/css/style.css%3A%3A%24DATA', '/ai/index.html%20', '/AI/index.html',
   '//ai/index.html', '/cloudflare/sitemap.xml', '/cloudflare/robots.txt', '/_headers', '/_redirects',
+  '/catalog-data/fender-stratocaster-black-001.json',
 ];
 
 const useCloudflareOutput = process.argv.includes('--cloudflare-output');

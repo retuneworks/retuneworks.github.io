@@ -29,6 +29,10 @@
 !/scripts/check-preview.mjs
 !/scripts/ai-redirects.mjs
 !/scripts/check-ai-redirects.mjs
+!/scripts/generate-catalog.mjs
+!/catalog-data/
+/catalog-data/*
+!/catalog-data/*.json
 !/about/
 !/ai/
 !/assets/

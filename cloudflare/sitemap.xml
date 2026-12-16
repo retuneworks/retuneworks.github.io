@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://retuneworks.retuneworks.workers.dev/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://retuneworks.retuneworks.workers.dev/about/</loc>
@@ -18,7 +18,23 @@
   </url>
   <url>
     <loc>https://retuneworks.retuneworks.workers.dev/instruments/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://retuneworks.retuneworks.workers.dev/instruments/catalog/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://retuneworks.retuneworks.workers.dev/instruments/catalog/available/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://retuneworks.retuneworks.workers.dev/instruments/catalog/item/fender-stratocaster-black-001/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://retuneworks.retuneworks.workers.dev/instruments/catalog/sold/</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://retuneworks.retuneworks.workers.dev/instruments/journal/</loc>
