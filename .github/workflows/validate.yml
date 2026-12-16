@@ -28,6 +28,11 @@ jobs:
         run: node scripts/validate-site.mjs --require-python
       - name: Test HTTP preview
         run: node scripts/check-preview.mjs
+      - name: Build and validate GitHub Pages artifact
+        run: |
+          node scripts/build-pages.mjs
+          node scripts/build-pages.mjs --check
+          node scripts/check-preview.mjs --pages-output
       - name: Build and verify Cloudflare Static Assets output
         run: |
           node scripts/build-cloudflare.mjs

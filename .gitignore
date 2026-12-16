@@ -12,6 +12,7 @@
 !/.github/
 !/.github/workflows/
 !/.github/workflows/validate.yml
+!/.github/workflows/pages.yml
 !/docs/
 !/docs/development-and-operations.md
 !/docs/cloudflare-workers-migration.md
@@ -29,6 +30,8 @@
 !/scripts/check-preview.mjs
 !/scripts/ai-redirects.mjs
 !/scripts/check-ai-redirects.mjs
+!/scripts/pages-allowlist.txt
+!/scripts/build-pages.mjs
 !/about/
 !/ai/
 !/assets/
