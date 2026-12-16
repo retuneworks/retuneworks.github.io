@@ -127,3 +127,15 @@ Cloud側でポート `3000` のHTTP Previewが設定されていることを確�
 - CloudからGitHubへの操作が403になる場合は、エラーを確認します。`CONNECT tunnel failed` はプロキシ接続の拒否です。GitHubがリポジトリ権限を拒否した場合は、SettingsのGitHub接続と対象リポジトリの許可を確認します。ネットワーク制限の解除や個人アクセストークンの発行・保存を前提にしません。
 
 Cloudflare Workersの公開・SEO運用は [Cloudflare Workers移行ガイド](cloudflare-workers-migration.md) に従います。Productionの `workers.dev` は有効とし、Version URL、Preview URL、Preview Buildsは無効を維持します。
+
+## 商品カタログ
+
+公開事実だけを catalog-data/ に個体ごとに1 JSONで登録します。保留商品と出所、突合根拠、取引情報はリポジトリ外で管理します。商品名・仕様・整備・動作・付属品は確認できた事実のみを記入します。写真未提供なら photos を空配列にします。販売状態は AVAILABLE、SOLD、UNKNOWN のいずれかです。落札・出品終了だけでSOLDにせず、販売完了を確認します。販売状態は公開承認前に再確認してください。
+
+slug と unitId は個体に固定します。既存データで同一メーカーとシリアル、型番、木目、傷、重量、写真、整備記録を照合し、同一なら既存個体を更新します。判定不能なものは保留します。生成処理は unitId の重複と、入力されたメーカー・シリアルの重複を拒否します。シリアルのない個体は根拠付きの目視照合を行ってから新しいIDを割り当てます。
+
+利用権を確認した自社写真だけを assets/images/catalog/<slug>/ 配下に置き、photos の image、thumbnail、alt にルート相対パスと代替文を指定します。原本はリポジトリ外に保管し、公開用はEXIF等を除去します。サムネイルはWebPを優先し、傷や汚れの状態は維持します。詳細写真は1点ずつ追加できます。画像サイズとファイル数はCloudflareのビルド検証で確認します。
+
+更新後は node scripts/generate-catalog.mjs と python scripts/generate_sitemap.py を実行し、生成HTMLとCloudflare用サイトマップをコミットします。CIは生成HTMLとの一致を確認します。公開用の一覧は48個体単位で分割します。販売済みでも詳細URLは維持し、商品カード右上にSOLDを表示します。空のステータス一覧も案内ページとして残ります。構造化データには表示済みの情報を使用し、価格、評価、販売条件は追加しません。
+
+GitHub Pages許可リスト化のPR #7を統合した後は、カタログHTML、CSS、新規写真の個別パスを同PRの公開許可リストにも追加してPagesのCIを確認します。

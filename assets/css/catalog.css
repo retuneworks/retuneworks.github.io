@@ -1,0 +1,83 @@
+.catalog-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1.25rem;
+  align-items: center;
+  margin: 1.5rem 0;
+}
+
+.catalog-nav a {
+  padding: .55rem .75rem;
+}
+
+.catalog-nav [aria-current] {
+  font-weight: bold;
+  border-bottom: 2px solid var(--brass);
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.25rem;
+}
+
+.catalog-card {
+  width: 100%;
+  max-width: 26rem;
+  border: 1px solid var(--line);
+  background: white;
+}
+
+.catalog-card a {
+  display: block;
+  text-decoration: none;
+}
+
+.catalog-card a:hover h2 {
+  text-decoration: underline;
+}
+
+.catalog-photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: #eee4d4;
+}
+
+.catalog-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.catalog-sold {
+  position: absolute;
+  top: .65rem;
+  right: .65rem;
+  background: #17100c;
+  color: #fff;
+  padding: .2rem .65rem;
+  font-weight: bold;
+}
+
+.catalog-card-text {
+  padding: 1rem;
+}
+
+.catalog-card h2 {
+  font-size: 1.45rem;
+  margin-bottom: .4rem;
+}
+
+.catalog-status, .catalog-detail dt {
+  font-weight: bold;
+}
+
+.catalog-detail section {
+  margin: 2rem 0;
+}
+
+.catalog-detail dd {
+  margin: 0 0 .5rem;
+}

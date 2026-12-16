@@ -1,0 +1,16 @@
+{
+  "slug": "fender-stratocaster-black-001",
+  "unitId": "rw-catalog-001",
+  "status": "AVAILABLE",
+  "brand": "Fender",
+  "model": "Stratocaster",
+  "category": "Electric Guitars",
+  "year": "1996–1997 (estimated)",
+  "country": "Mexico",
+  "finish": "Black",
+  "description": "A black Fender Stratocaster made in Mexico, estimated to date from 1996–1997.",
+  "maintenance": ["General cleaning and servicing"],
+  "functionalCheck": ["Basic operation checked"],
+  "includedItems": ["Fender flight case"],
+  "photos": []
+}
